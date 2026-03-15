@@ -1,50 +1,42 @@
 /* ============================================
-   UNTUK LINA - Main JavaScript
-   Cinematic & Emotional Experience
+   UNTUK LINA v2 — Main JavaScript
+   All features: typewriter, audio autoplay,
+   love bubbles, Telegram popup, gallery
    ============================================ */
-
 'use strict';
 
-// ============ STATE ============
 const State = {
   storiesData: null,
-  currentStoryIndex: 0,
   bgMusicPlaying: false,
   bgMusic: null,
-  typewriterTimeouts: [],
+  popupShown: false,
+  activeAudios: {},
 };
 
-// ============ DOM READY ============
+// ============ BOOT ============
 document.addEventListener('DOMContentLoaded', async () => {
   await loadStories();
   initOpeningScreen();
-  createParticles();
   createPetals();
+  createParticles();
+  createLoveBubbles();
   initNav();
+  renderStories();
+  renderGallery();
   initScrollObserver();
-  initGallery();
   initLightbox();
   initMusicControl();
   initProgressDots();
-  renderStories();
-  renderGallery();
-  renderLetter();
+  schedulePopup();
 });
 
-// ============ LOAD STORIES ============
+// ============ LOAD DATA ============
 async function loadStories() {
-  // Try LocalStorage first
   const saved = localStorage.getItem('lina_stories');
-  if (saved) {
-    try {
-      State.storiesData = JSON.parse(saved);
-      return;
-    } catch(e) {}
-  }
-  // Fall back to JSON file
+  if (saved) { try { State.storiesData = JSON.parse(saved); return; } catch(e) {} }
   try {
-    const res = await fetch('./data/stories.json');
-    State.storiesData = await res.json();
+    const r = await fetch('./data/stories.json');
+    State.storiesData = await r.json();
   } catch(e) {
     State.storiesData = getDefaultData();
   }
@@ -52,118 +44,93 @@ async function loadStories() {
 
 function getDefaultData() {
   return {
-    title: "Untuk Lina",
-    subtitle: "Sebuah penyesalan yang terlambat",
-    backgroundMusic: "",
-    stories: [
-      {
-        id: 1, chapter: "Awal Segalanya",
-        text: "Aku masih ingat malam itu... ketika kamu pertama kali menyapaku di Telegram. Pesan sederhana yang tidak pernah kusangka akan mengubah segalanya.",
-        subtext: "28 Juli 2024 — hari di mana hidupku berubah selamanya.",
-        audio: "", image: "", delay: 0
-      },
-      {
-        id: 2, chapter: "Percakapan Pertama",
-        text: "Dari Telegram ke WhatsApp... setiap pesan darimu selalu membuatku tersenyum tanpa alasan yang jelas. Aku menunggu notifikasi darimu seperti menunggu matahari terbit.",
-        subtext: "Kita berbicara tentang segalanya dan bukan tentang apa-apa — dan itu sempurna.",
-        audio: "", image: "", delay: 500
-      },
-      {
-        id: 3, chapter: "Pengakuan Cinta",
-        text: "Aku memberanikan diri... dengan sebuah lagu Jepang yang mengungkapkan semua yang tidak mampu kukatakan dengan kata-kataku sendiri. Dan kamu menjawabnya dengan 'iya'.",
-        subtext: "Suki da yo — tiga kata yang memulai segalanya.",
-        audio: "", image: "", delay: 800
-      },
-      {
-        id: 4, chapter: "Enam Bulan Bersama",
-        text: "Enam bulan yang mestinya kurawat seperti bunga... bukan kuhancurkan dengan egoku sendiri. Kamu selalu ada, dan aku justru memilih untuk pergi.",
-        subtext: "Bagaimana bisa aku begitu bodoh?",
-        audio: "", image: "", delay: 600
-      },
-      {
-        id: 5, chapter: "Kesalahan Terbesar",
-        text: "Egoku bicara lebih keras dari hati nuraniku. Aku pergi bukan karena tidak mencintaimu, Lina — aku pergi karena aku pengecut yang takut mengakui betapa aku membutuhkanmu.",
-        subtext: "Dan kini penyesalan ini menjadi bayangan yang tidak bisa pergi.",
-        audio: "", image: "", delay: 700
-      },
-      {
-        id: 6, chapter: "28 Januari 2025",
-        text: "Tepat enam bulan setelah kita memulai... aku mengakhirinya. Angka yang sama. Tanggal yang sama. Seolah semesta pun menertawakan kebodohanku.",
-        subtext: "28 Juli → 28 Januari. Sebuah lingkaran yang menyayat.",
-        audio: "", image: "", delay: 900
-      },
-      {
-        id: 7, chapter: "Yang Tersisa",
-        text: "Kini yang tersisa hanyalah layar kosong dan notifikasi yang tidak pernah datang lagi darimu. Aku mencari namamu di kontakku — masih ada. Tapi kamu sudah jauh.",
-        subtext: "Setiap lagu Jepang yang kudengar membawaku kembali ke malam itu.",
-        audio: "", image: "", delay: 500
-      },
-      {
-        id: 8, chapter: "Maafkan Aku, Lina",
-        text: "Lina... jika kata-kata ini bisa sampai padamu, aku ingin kamu tahu — kamu bukan yang salah. Egoku yang menghancurkan sesuatu yang paling indah dalam hidupku. Kamu layak mendapatkan seseorang yang lebih baik dariku.",
-        subtext: "Dan semoga dia menjagamu lebih baik dari yang pernah kulakukan.",
-        audio: "", image: "", delay: 1000
-      }
+    title:"Untuk Lina",subtitle:"Sebuah penyesalan yang terlambat",
+    backgroundMusic:"",ownerPhoto:"",
+    telegramBotToken:"8118603438:AAE4CCUE_VMVSSIWxWu5heAW5JwkS72wSRM",
+    telegramChatId:"8118603438",
+    stories:[
+      {id:1,chapter:"Awal Segalanya",text:"Aku masih ingat malam itu... ketika kamu pertama kali menyapaku di Telegram. Pesan sederhana yang tidak pernah kusangka akan mengubah segalanya.",subtext:"28 Juli 2024 — hari di mana hidupku berubah selamanya.",audio:"",image:"",delay:0},
+      {id:2,chapter:"Percakapan Pertama",text:"Dari Telegram ke WhatsApp... setiap pesan darimu selalu membuatku tersenyum tanpa alasan yang jelas. Aku menunggu notifikasi darimu seperti menunggu matahari terbit.",subtext:"Kita berbicara tentang segalanya dan bukan tentang apa-apa — dan itu sempurna.",audio:"",image:"",delay:400},
+      {id:3,chapter:"Suki da yo",text:"Aku memberanikan diri... dengan sebuah lagu Jepang, karena kata-kataku sendiri terasa tidak cukup indah untukmu. 好きだよ — 'Aku suka kamu.' Dan ketika kamu menjawab 'iya'...",subtext:"好きだよ、Lina。Suki da yo — tiga kata yang memulai segalanya.",audio:"",image:"",delay:600},
+      {id:4,chapter:"28 Juli 2024",text:"Tanggal itu terukir di hatiku seperti ukiran di batu. Kita resmi menjadi sepasang hati yang berjanji untuk saling menjaga.",subtext:"Hari paling indah yang kemudian menjadi paling menyakitkan.",audio:"",image:"",delay:500},
+      {id:5,chapter:"Rahasia Uang 20 Ribu",text:"Apakah kamu ingat uang 20 ribu yang aku pinjam darimu?\n\nAku... sengaja tidak melunasinya.\n\nKetika kamu menagih dan aku berpura-pura tidak peduli — sebenarnya itu adalah cara pengecutku agar kamu tidak benar-benar bisa melupakanku. Selama kamu masih punya alasan untuk mengingatku, selama itu juga aku masih ada di benakmu.",subtext:"Hutang 20 ribu yang sebenarnya adalah cara pengecut untuk diingat.",audio:"",image:"",delay:800},
+      {id:6,chapter:"Enam Bulan yang Kuhancurkan",text:"Enam bulan yang mestinya kurawat seperti bunga anggrek — dengan sabar, dengan cinta, dengan kehadiran. Tapi aku justru membiarkannya layu dengan egoisme yang memalukan.",subtext:"Bagaimana bisa aku begitu bodoh?",audio:"",image:"",delay:600},
+      {id:7,chapter:"Egoku Lebih Besar dari Cintaku",text:"Aku pergi bukan karena kamu kurang baik. Aku pergi karena egoku berbisik bahwa aku tidak membutuhkan siapapun — dan aku cukup bodoh untuk mempercayainya.",subtext:"Ironisnya, cara untuk tidak kehilangan justru membuatku kehilangan segalanya.",audio:"",image:"",delay:700},
+      {id:8,chapter:"28 Januari 2025",text:"Tepat enam bulan setelah kita memulai... aku mengakhirinya di tanggal yang sama. 28. Apakah semesta sedang menertawakan betapa dramatisnya keputusanku yang paling bodoh?",subtext:"28 Juli → 28 Januari. Lingkaran penuh yang menyayat.",audio:"",image:"",delay:900},
+      {id:9,chapter:"Yang Tersisa",text:"Kini yang tersisa hanyalah layar kosong dan chat yang tidak pernah kubuka lagi karena aku takut membacanya. Namamu masih ada di kontakku. Tapi kamu... kamu sudah jauh.",subtext:"Setiap lagu Jepang yang terdengar membawaku kembali ke malam itu.",audio:"",image:"",delay:500},
+      {id:10,chapter:"Maafkan Aku, Lina",text:"Lina... aku ingin kamu tahu — kamu tidak bersalah atas apa pun. Kamu adalah hal terlembut dan terbaik yang pernah hadir dalam hidupku. Dan aku menyia-nyiakannya karena kebodohan dan kepengecut anku sendiri.\n\nAku menyesal. Sepenuh hati, tanpa syarat, aku menyesal.",subtext:"Dan semoga dia menjagamu jauh lebih baik dari yang pernah kulakukan.",audio:"",image:"",delay:1000}
     ]
   };
 }
 
-// ============ OPENING SCREEN ============
+// ============ OPENING ============
 function initOpeningScreen() {
-  const openBtn = document.getElementById('open-btn');
-  const openScreen = document.getElementById('opening-screen');
-  const mainContent = document.getElementById('main-content');
-
-  if (!openBtn || !openScreen || !mainContent) return;
-
-  openBtn.addEventListener('click', () => {
-    openScreen.classList.add('fade-out');
+  const btn = document.getElementById('open-btn');
+  const screen = document.getElementById('opening-screen');
+  const main = document.getElementById('main-content');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    screen.classList.add('fade-out');
     setTimeout(() => {
-      mainContent.classList.add('visible');
-      openScreen.style.display = 'none';
-      // Start bg music if configured
-      if (State.storiesData?.backgroundMusic) {
-        setupBgMusic(State.storiesData.backgroundMusic);
-      }
+      if (main) main.classList.add('visible');
+      screen.style.display = 'none';
+      if (State.storiesData?.backgroundMusic) setupBgMusic(State.storiesData.backgroundMusic);
+      // Show popup after 8s
+      setTimeout(showReactionPopup, 8000);
     }, 1500);
   });
 }
 
-// ============ PARTICLES ============
-function createParticles() {
-  const container = document.querySelector('.hero-particles');
+// ============ LOVE BUBBLES ============
+function createLoveBubbles() {
+  const container = document.getElementById('love-bubbles');
   if (!container) return;
-  for (let i = 0; i < 20; i++) {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    const size = Math.random() * 4 + 1;
-    p.style.cssText = `
-      width: ${size}px;
-      height: ${size}px;
-      left: ${Math.random() * 100}%;
-      top: ${Math.random() * 100}%;
-      animation-duration: ${Math.random() * 4 + 3}s;
-      animation-delay: ${Math.random() * 3}s;
+  const emojis = ['❤️','🌹','💕','💖','💗','💝','🌸','💞'];
+  function spawnBubble() {
+    const b = document.createElement('div');
+    b.className = 'love-bubble';
+    b.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    const size = Math.random() * 1.2 + 0.7;
+    const dur = Math.random() * 6 + 7;
+    const left = Math.random() * 100;
+    b.style.cssText = `
+      left:${left}%;
+      font-size:${size}rem;
+      animation-duration:${dur}s;
+      animation-delay:0s;
     `;
-    container.appendChild(p);
+    container.appendChild(b);
+    setTimeout(() => b.remove(), dur * 1000);
+  }
+  // Spawn continuously
+  setInterval(spawnBubble, 900);
+  // Initial burst
+  for (let i = 0; i < 5; i++) setTimeout(spawnBubble, i * 300);
+}
+
+// ============ PETALS ============
+function createPetals() {
+  const c = document.querySelector('.opening-petals');
+  if (!c) return;
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const w = Math.random() * 8 + 5, h = Math.random() * 14 + 8;
+    p.style.cssText = `left:${Math.random()*100}%;width:${w}px;height:${h}px;animation-duration:${Math.random()*5+7}s;animation-delay:${Math.random()*8}s;`;
+    c.appendChild(p);
   }
 }
 
-// ============ FALLING PETALS ============
-function createPetals() {
-  const container = document.querySelector('.opening-petals');
-  if (!container) return;
-  for (let i = 0; i < 15; i++) {
+// ============ PARTICLES ============
+function createParticles() {
+  const c = document.querySelector('.hero-particles');
+  if (!c) return;
+  for (let i = 0; i < 25; i++) {
     const p = document.createElement('div');
-    p.className = 'petal';
-    p.style.cssText = `
-      left: ${Math.random() * 100}%;
-      width: ${Math.random() * 8 + 4}px;
-      height: ${Math.random() * 14 + 8}px;
-      animation-duration: ${Math.random() * 5 + 6}s;
-      animation-delay: ${Math.random() * 8}s;
-    `;
-    container.appendChild(p);
+    p.className = 'particle';
+    const size = Math.random() * 4 + 1;
+    p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${Math.random()*4+3}s;animation-delay:${Math.random()*4}s;`;
+    c.appendChild(p);
   }
 }
 
@@ -172,8 +139,7 @@ function initNav() {
   const nav = document.querySelector('nav');
   if (!nav) return;
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 60) nav.classList.add('scrolled');
-    else nav.classList.remove('scrolled');
+    nav.classList.toggle('scrolled', window.scrollY > 60);
   }, { passive: true });
 }
 
@@ -181,7 +147,6 @@ function initNav() {
 function renderStories() {
   const container = document.getElementById('stories-container');
   if (!container || !State.storiesData) return;
-
   const stories = State.storiesData.stories || [];
   container.innerHTML = '';
 
@@ -191,205 +156,190 @@ function renderStories() {
     card.dataset.index = idx;
     card.id = `story-${story.id}`;
 
-    let audioHtml = '';
-    if (story.audio) {
-      audioHtml = `
-        <div class="story-audio-player">
-          <button class="audio-btn" onclick="toggleStoryAudio(this, '${story.audio}')" title="Putar Audio">
-            ▶
-          </button>
-          <span class="audio-label">Audio kenangan</span>
-          <audio data-src="${story.audio}" preload="none"></audio>
-        </div>`;
-    }
+    const audioHtml = story.audio ? `
+      <div class="story-audio-player">
+        <button class="audio-btn" onclick="toggleAudio(${story.id}, '${esc(story.audio)}')" title="Putar Audio">▶</button>
+        <div class="audio-progress-wrap">
+          <div class="audio-progress-bar" onclick="seekAudio(event, ${story.id})">
+            <div class="audio-progress-fill" id="apf-${story.id}"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="audio-label" id="albl-${story.id}">Audio kenangan</span>
+            <span class="audio-time" id="atime-${story.id}">0:00</span>
+          </div>
+        </div>
+      </div>
+      <audio id="audio-${story.id}" data-src="${esc(story.audio)}" preload="none"></audio>` : '';
 
-    let imageHtml = '';
-    if (story.image) {
-      imageHtml = `<img src="${story.image}" class="story-image" alt="Kenangan" loading="lazy" onclick="openLightbox('${story.image}')">`;
-    }
+    const imageHtml = story.image ? `
+      <img src="${esc(story.image)}" class="story-image" alt="Kenangan" loading="lazy"
+        onclick="openLightbox('${esc(story.image)}')">` : '';
 
     card.innerHTML = `
-      <div class="story-chapter">${escapeHtml(story.chapter || '')}</div>
-      <div class="story-text" data-text="${escapeAttr(story.text)}"></div>
-      ${story.subtext ? `<div class="story-subtext">${escapeHtml(story.subtext)}</div>` : ''}
+      <div class="story-chapter">${escHtml(story.chapter || '')}</div>
+      <div class="story-text" data-text="${escAttr(story.text || '')}"></div>
+      ${story.subtext ? `<div class="story-subtext">${escHtml(story.subtext)}</div>` : ''}
       ${imageHtml}
       ${audioHtml}
     `;
-
     container.appendChild(card);
   });
 
-  // Update progress dots
   updateProgressDots(stories.length);
+}
+
+// ============ RENDER GALLERY ============
+function renderGallery() {
+  const grid = document.getElementById('gallery-grid');
+  if (!grid) return;
+  const stories = State.storiesData?.stories || [];
+  const images = stories.filter(s => s.image).map(s => ({ src: s.image, chapter: s.chapter }));
+
+  if (!images.length) {
+    grid.innerHTML = `<div class="gallery-empty"><div style="font-size:3rem;margin-bottom:1rem">🌹</div>
+      Belum ada foto kenangan.<br><small style="font-size:0.8rem;display:block;margin-top:0.5rem">Tambahkan dari halaman admin.</small></div>`;
+    return;
+  }
+
+  grid.innerHTML = '';
+  images.forEach((img, i) => {
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.style.transitionDelay = `${i * 0.08}s`;
+    item.innerHTML = `
+      <img src="${esc(img.src)}" alt="${escHtml(img.chapter || 'Kenangan')}" loading="lazy">
+      <div class="gallery-overlay"><span class="gallery-overlay-icon">⊕</span></div>`;
+    item.addEventListener('click', () => openLightbox(img.src));
+    grid.appendChild(item);
+  });
 }
 
 // ============ SCROLL OBSERVER ============
 function initScrollObserver() {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        el.classList.add('visible');
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add('visible');
 
-        // Typewriter for story cards
-        if (el.classList.contains('story-card')) {
-          const textEl = el.querySelector('.story-text');
-          if (textEl && !textEl.dataset.animated) {
-            textEl.dataset.animated = 'true';
-            const idx = parseInt(el.dataset.index);
-            const delay = (State.storiesData?.stories?.[idx]?.delay) || 0;
-            setTimeout(() => {
-              typewriterEffect(textEl, textEl.dataset.text || '', 35);
-            }, delay);
-
-            // Auto-play audio if exists
-            const audio = el.querySelector('audio');
-            if (audio && audio.dataset.src) {
-              audio.src = audio.dataset.src;
-              setTimeout(() => {
-                audio.play().catch(() => {});
-              }, delay + 500);
+      if (el.classList.contains('story-card')) {
+        const textEl = el.querySelector('.story-text');
+        if (textEl && !textEl.dataset.done) {
+          textEl.dataset.done = '1';
+          const idx = parseInt(el.dataset.index);
+          const story = State.storiesData?.stories?.[idx];
+          const delay = story?.delay || 0;
+          setTimeout(() => typewriter(textEl, textEl.dataset.text || ''), delay);
+          // Auto-play audio
+          if (story?.audio) {
+            const audioEl = document.getElementById(`audio-${story.id}`);
+            if (audioEl) {
+              setTimeout(() => autoPlayStoryAudio(story.id, story.audio), delay + 600);
             }
-
-            // Update active progress dot
-            updateActiveProgressDot(idx);
           }
+          updateActiveProgressDot(idx);
         }
-
-        observer.unobserve(el);
       }
+      observer.unobserve(el);
     });
-  }, { threshold: 0.25 });
+  }, { threshold: 0.2 });
 
-  // Observe story cards
-  document.querySelectorAll('.story-card').forEach(el => observer.observe(el));
-
-  // Observe gallery items
-  document.querySelectorAll('.gallery-item').forEach(el => observer.observe(el));
-
-  // Observe letter
-  const letter = document.querySelector('.letter-paper');
-  if (letter) observer.observe(letter);
+  document.querySelectorAll('.story-card, .gallery-item, .letter-paper').forEach(el => observer.observe(el));
 }
 
-// Reinit observer after render
-function reinitObserver() {
-  setTimeout(initScrollObserver, 100);
-}
-
-// ============ TYPEWRITER EFFECT ============
-function typewriterEffect(el, text, speed = 40) {
+// ============ TYPEWRITER ============
+function typewriter(el, text, speed = 32) {
   if (!el || !text) return;
   el.innerHTML = '';
   let i = 0;
-  const cursor = document.createElement('span');
-  cursor.className = 'typewriter-cursor';
-  el.appendChild(cursor);
-
+  const cur = document.createElement('span');
+  cur.className = 'typewriter-cursor';
+  el.appendChild(cur);
   const type = () => {
     if (i < text.length) {
-      cursor.before(document.createTextNode(text[i]));
+      if (text[i] === '\n') {
+        cur.before(document.createElement('br'));
+      } else {
+        cur.before(document.createTextNode(text[i]));
+      }
       i++;
-      const t = setTimeout(type, speed + (Math.random() * 20 - 10));
-      State.typewriterTimeouts.push(t);
+      setTimeout(type, speed + Math.random() * 18 - 9);
     } else {
-      // Fade out cursor after done
-      setTimeout(() => {
-        cursor.style.opacity = '0';
-        setTimeout(() => cursor.remove(), 600);
-      }, 800);
+      setTimeout(() => { cur.style.opacity = '0'; setTimeout(() => cur.remove(), 500); }, 1000);
     }
   };
   type();
 }
 
-// ============ STORY AUDIO ============
-function toggleStoryAudio(btn, src) {
-  const player = btn.parentElement.querySelector('audio');
-  if (!player) return;
-  if (!player.src || player.src === window.location.href) {
-    player.src = src;
-  }
-  if (player.paused) {
-    player.play().then(() => { btn.textContent = '⏸'; }).catch(() => {});
+// ============ AUDIO ============
+function autoPlayStoryAudio(id, src) {
+  const audioEl = document.getElementById(`audio-${id}`);
+  if (!audioEl) return;
+  if (!audioEl.src || audioEl.src === window.location.href) audioEl.src = src;
+  audioEl.play().then(() => {
+    const btn = document.querySelector(`[onclick="toggleAudio(${id}, '${esc(src)}')"]`);
+    if (btn) btn.textContent = '⏸';
+    trackAudioProgress(id);
+  }).catch(() => {});
+  State.activeAudios[id] = audioEl;
+}
+
+function toggleAudio(id, src) {
+  const audioEl = document.getElementById(`audio-${id}`);
+  const btn = document.querySelector(`button[onclick="toggleAudio(${id}, '${esc(src)}')"]`);
+  if (!audioEl) return;
+  if (!audioEl.src || audioEl.src === window.location.href) audioEl.src = src;
+
+  if (audioEl.paused) {
+    audioEl.play().then(() => { if (btn) btn.textContent = '⏸'; trackAudioProgress(id); }).catch(() => {});
   } else {
-    player.pause();
-    btn.textContent = '▶';
+    audioEl.pause();
+    if (btn) btn.textContent = '▶';
   }
-  player.onended = () => { btn.textContent = '▶'; };
+  audioEl.onended = () => { if (btn) btn.textContent = '▶'; resetAudioProgress(id); };
 }
 
-// ============ GALLERY ============
-function renderGallery() {
-  const grid = document.getElementById('gallery-grid');
-  if (!grid) return;
-
-  const stories = State.storiesData?.stories || [];
-  const images = stories.filter(s => s.image).map(s => s.image);
-
-  if (images.length === 0) {
-    grid.innerHTML = `<div class="gallery-empty">
-      <div style="font-size:3rem;margin-bottom:1rem">🌹</div>
-      Belum ada foto kenangan.<br>
-      <small style="font-size:0.8rem;margin-top:0.5rem;display:block">Tambahkan dari halaman admin.</small>
-    </div>`;
-    return;
-  }
-
-  grid.innerHTML = '';
-  images.forEach((src, idx) => {
-    const item = document.createElement('div');
-    item.className = 'gallery-item';
-    item.style.animationDelay = `${idx * 0.1}s`;
-    item.innerHTML = `
-      <img src="${src}" alt="Kenangan ${idx + 1}" loading="lazy">
-      <div class="gallery-overlay">
-        <span class="gallery-overlay-icon">⊕</span>
-      </div>
-    `;
-    item.addEventListener('click', () => openLightbox(src));
-    grid.appendChild(item);
-  });
+function trackAudioProgress(id) {
+  const audioEl = document.getElementById(`audio-${id}`);
+  const fill = document.getElementById(`apf-${id}`);
+  const timeEl = document.getElementById(`atime-${id}`);
+  if (!audioEl) return;
+  const update = () => {
+    if (!audioEl.paused && audioEl.duration) {
+      const pct = (audioEl.currentTime / audioEl.duration) * 100;
+      if (fill) fill.style.width = pct + '%';
+      if (timeEl) timeEl.textContent = formatTime(audioEl.currentTime);
+      requestAnimationFrame(update);
+    }
+  };
+  update();
+  audioEl.onended = () => {
+    const btn = document.querySelector(`button[onclick^="toggleAudio(${id}"]`);
+    if (btn) btn.textContent = '▶';
+    resetAudioProgress(id);
+  };
 }
 
-function initGallery() {
-  // Will be called after renderGallery
+function seekAudio(e, id) {
+  const audioEl = document.getElementById(`audio-${id}`);
+  if (!audioEl || !audioEl.duration) return;
+  const bar = e.currentTarget;
+  const rect = bar.getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  audioEl.currentTime = pct * audioEl.duration;
 }
 
-// ============ LIGHTBOX ============
-function initLightbox() {
-  const lb = document.getElementById('lightbox');
-  if (!lb) return;
-  lb.addEventListener('click', (e) => {
-    if (e.target === lb) closeLightbox();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
-  });
+function resetAudioProgress(id) {
+  const fill = document.getElementById(`apf-${id}`);
+  if (fill) fill.style.width = '0%';
+  const timeEl = document.getElementById(`atime-${id}`);
+  if (timeEl) timeEl.textContent = '0:00';
 }
 
-function openLightbox(src) {
-  const lb = document.getElementById('lightbox');
-  const img = document.getElementById('lightbox-img');
-  if (!lb || !img) return;
-  img.src = src;
-  lb.classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeLightbox() {
-  const lb = document.getElementById('lightbox');
-  if (!lb) return;
-  lb.classList.remove('active');
-  document.body.style.overflow = '';
-}
-
-// ============ LETTER ============
-function renderLetter() {
-  // Letter content is static HTML, just animate it
-  const letter = document.querySelector('.letter-paper');
-  if (!letter) return;
-  // Will be observed by scroll observer
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return `${m}:${sec.toString().padStart(2, '0')}`;
 }
 
 // ============ BG MUSIC ============
@@ -397,9 +347,8 @@ function setupBgMusic(src) {
   if (!src) return;
   State.bgMusic = new Audio(src);
   State.bgMusic.loop = true;
-  State.bgMusic.volume = 0.3;
-  const btn = document.getElementById('music-ctrl');
-  if (btn) btn.style.opacity = '1';
+  State.bgMusic.volume = 0.25;
+  document.getElementById('music-ctrl')?.classList.add('playing');
 }
 
 function initMusicControl() {
@@ -410,12 +359,10 @@ function initMusicControl() {
     if (State.bgMusicPlaying) {
       State.bgMusic.pause();
       btn.textContent = '♪';
-      btn.title = 'Putar Musik';
       State.bgMusicPlaying = false;
     } else {
       State.bgMusic.play().then(() => {
         btn.textContent = '⏸';
-        btn.title = 'Pause Musik';
         State.bgMusicPlaying = true;
       }).catch(() => {});
     }
@@ -423,54 +370,119 @@ function initMusicControl() {
 }
 
 // ============ PROGRESS DOTS ============
-function initProgressDots() {
-  const container = document.querySelector('.story-progress');
-  if (!container) return;
+function initProgressDots() {}
+function updateProgressDots(count) {
+  const c = document.querySelector('.story-progress');
+  if (!c) return;
+  c.innerHTML = '';
+  for (let i = 0; i < count; i++) {
+    const d = document.createElement('div');
+    d.className = 'progress-dot';
+    d.dataset.index = i;
+    d.title = `Kenangan ${i + 1}`;
+    d.addEventListener('click', () => {
+      document.querySelector(`.story-card[data-index="${i}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    c.appendChild(d);
+  }
+}
+function updateActiveProgressDot(idx) {
+  document.querySelectorAll('.progress-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
 }
 
-function updateProgressDots(count) {
-  const container = document.querySelector('.story-progress');
-  if (!container) return;
-  container.innerHTML = '';
-  for (let i = 0; i < count; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'progress-dot';
-    dot.dataset.index = i;
-    dot.addEventListener('click', () => {
-      const card = document.querySelector(`[data-index="${i}"]`);
-      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-    container.appendChild(dot);
+// ============ LIGHTBOX ============
+function initLightbox() {
+  const lb = document.getElementById('lightbox');
+  if (!lb) return;
+  lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+}
+function openLightbox(src) {
+  const lb = document.getElementById('lightbox');
+  const img = document.getElementById('lightbox-img');
+  if (!lb || !img) return;
+  img.src = src;
+  lb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox')?.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// ============ REACTION POPUP ============
+function schedulePopup() {
+  // Will be shown 8s after opening
+}
+
+function showReactionPopup() {
+  if (State.popupShown) return;
+  State.popupShown = true;
+  const popup = document.getElementById('reaction-popup');
+  if (popup) {
+    setTimeout(() => popup.classList.add('show'), 100);
   }
 }
 
-function updateActiveProgressDot(idx) {
-  document.querySelectorAll('.progress-dot').forEach((dot, i) => {
-    dot.classList.toggle('active', i === idx);
-  });
+function sendReaction(liked) {
+  const data = State.storiesData || {};
+  const token = data.telegramBotToken || '8118603438:AAE4CCUE_VMVSSIWxWu5heAW5JwkS72wSRM';
+  const chatId = data.telegramChatId || '8118603438';
+  const emoji = liked ? '👍' : '👎';
+  const msg = liked
+    ? `${emoji} *DIA SUKA!*\n\nSeseorang mengunjungi website "Untuk Lina" dan menekan *SUKA* ❤️\n\nWaktu: ${new Date().toLocaleString('id-ID')}`
+    : `${emoji} Seseorang mengunjungi website "Untuk Lina" dan menekan *TIDAK SUKA* 💔\n\nWaktu: ${new Date().toLocaleString('id-ID')}`;
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: chatId, text: msg, parse_mode: 'Markdown' })
+  }).catch(() => {});
+
+  // Show thank you
+  document.getElementById('reaction-btns-wrap').style.display = 'none';
+  const sent = document.getElementById('reaction-sent');
+  if (sent) {
+    sent.style.display = 'block';
+    sent.querySelector('.reaction-sent-icon').textContent = liked ? '💖' : '💔';
+    sent.querySelector('.reaction-sent-text').textContent = liked
+      ? 'Terima kasih, Lina... itu saja yang aku butuhkan. 🌹'
+      : 'Aku mengerti... dan aku menerima itu. Maaf.';
+  }
+  setTimeout(closePopup, 4000);
 }
 
-// ============ SMOOTH SCROLL NAV ============
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    e.preventDefault();
-    const target = document.querySelector(a.getAttribute('href'));
-    if (target) target.scrollIntoView({ behavior: 'smooth' });
-  });
+function closePopup() {
+  document.getElementById('reaction-popup')?.classList.remove('show');
+}
+
+// ============ SMOOTH SCROLL ============
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  const target = document.querySelector(a.getAttribute('href'));
+  if (target) target.scrollIntoView({ behavior: 'smooth' });
 });
 
 // ============ UTILS ============
-function escapeHtml(str) {
-  if (!str) return '';
-  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function escHtml(s) {
+  if (!s) return '';
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
 }
-
-function escapeAttr(str) {
-  if (!str) return '';
-  return str.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+function escAttr(s) {
+  if (!s) return '';
+  return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
+function esc(s) { return escAttr(s || ''); }
 
-// ============ EXPOSE GLOBALS ============
+// ============ EXPOSE ============
 window.openLightbox = openLightbox;
 window.closeLightbox = closeLightbox;
-window.toggleStoryAudio = toggleStoryAudio;
+window.toggleAudio = toggleAudio;
+window.seekAudio = seekAudio;
+window.sendReaction = sendReaction;
+window.closePopup = closePopup;
+window.showReactionPopup = showReactionPopup;

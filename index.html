@@ -4,183 +4,249 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Untuk Lina — Sebuah ungkapan penyesalan yang terlambat.">
-  <title>Untuk Lina</title>
+  <title>Untuk Lina 🌹</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
 
-  <!-- ============ OPENING SCREEN ============ -->
-  <div id="opening-screen">
-    <div class="opening-bg"></div>
-    <div class="opening-petals"></div>
-    <div class="opening-content">
-      <div class="opening-date">28 Juli 2024 &mdash; 28 Januari 2025</div>
-      <h1 class="opening-title">
-        Untuk<br><span class="opening-name">Lina</span>
+<!-- ============ LOVE BUBBLES (always visible) ============ -->
+<div id="love-bubbles"></div>
+
+<!-- ============ OPENING SCREEN ============ -->
+<div id="opening-screen">
+  <div class="opening-bg"></div>
+  <div class="opening-petals"></div>
+  <div class="opening-content">
+    <div class="opening-date">28 Juli 2024 &mdash; 28 Januari 2025</div>
+    <h1 class="opening-title">Untuk<br><span class="opening-name">Lina</span></h1>
+    <p class="opening-subtitle">
+      Sebuah ungkapan penyesalan<br>
+      dari seseorang yang terlambat menyadarinya
+    </p>
+    <div class="opening-divider">
+      <span class="divider-line"></span>
+      <span class="divider-rose">🌹</span>
+      <span class="divider-line"></span>
+    </div>
+    <button class="opening-btn" id="open-btn">Buka Kenangan</button>
+  </div>
+</div>
+
+<!-- ============ MAIN CONTENT ============ -->
+<div id="main-content">
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-brand">Untuk Lina</a>
+    <ul class="nav-links">
+      <li><a href="#cerita">Cerita</a></li>
+      <li><a href="#kenangan">Kenangan</a></li>
+      <li><a href="#surat">Surat</a></li>
+    </ul>
+  </nav>
+
+  <!-- PROGRESS DOTS -->
+  <div class="story-progress"></div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-particles"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Sebuah pengakuan yang sudah terlambat</div>
+      <h1 class="hero-title">
+        Aku menyesal,<br>
+        <em>Lina.</em>
       </h1>
-      <p class="opening-subtitle">
-        Sebuah ungkapan penyesalan<br>dari seseorang yang terlambat menyadarinya
+      <p class="hero-subtitle">
+        Aku pergi bukan karena kamu tidak cukup baik.<br>
+        Aku pergi karena egoku lebih besar dari cintaku.<br>
+        Dan itu adalah kesalahan terbesar dalam hidupku.
       </p>
-      <div class="opening-divider">
-        <span class="divider-line"></span>
-        <span class="divider-rose">🌹</span>
-        <span class="divider-line"></span>
+      <div class="hero-dates">
+        <div class="date-badge">
+          <span class="date-label">Jadian</span>
+          <span class="date-value">28 Juli 2024</span>
+        </div>
+        <div class="date-separator">
+          <span class="date-sep-line"></span>
+          <span class="date-sep-heart">♡</span>
+          <span class="date-sep-line"></span>
+        </div>
+        <div class="date-badge">
+          <span class="date-label">Putus</span>
+          <span class="date-value">28 Januari 2025</span>
+        </div>
       </div>
-      <button class="opening-btn" id="open-btn">
-        Buka Kenangan
-      </button>
     </div>
-  </div>
-
-  <!-- ============ MAIN CONTENT ============ -->
-  <div id="main-content">
-
-    <!-- NAV -->
-    <nav>
-      <a href="#" class="nav-brand">Untuk Lina</a>
-      <ul class="nav-links">
-        <li><a href="#cerita">Cerita</a></li>
-        <li><a href="#kenangan">Kenangan</a></li>
-        <li><a href="#surat">Surat</a></li>
-      </ul>
-    </nav>
-
-    <!-- PROGRESS DOTS -->
-    <div class="story-progress"></div>
-
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="hero-bg"></div>
-      <div class="hero-particles"></div>
-      <div class="hero-content">
-        <div class="hero-eyebrow">Sebuah pengakuan yang sudah terlambat</div>
-        <h1 class="hero-title">
-          Aku menyesal,<br>
-          <em>Lina.</em>
-        </h1>
-        <p class="hero-subtitle">
-          Aku pergi bukan karena kamu tidak cukup baik.<br>
-          Aku pergi karena egoku lebih besar dari cintaku.<br>
-          Dan itu adalah kesalahan terbesar dalam hidupku.
-        </p>
-
-        <div class="hero-dates">
-          <div class="date-badge">
-            <span class="date-label">Mulai</span>
-            <span class="date-value">28 Juli 2024</span>
-          </div>
-          <div class="date-separator">
-            <span class="date-sep-line"></span>
-            <span class="date-sep-heart">♡</span>
-            <span class="date-sep-line"></span>
-          </div>
-          <div class="date-badge">
-            <span class="date-label">Berakhir</span>
-            <span class="date-value">28 Januari 2025</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="scroll-hint">
-        <div class="scroll-mouse"><div class="scroll-mouse-dot"></div></div>
-        <span>Gulir ke bawah</span>
-      </div>
-    </section>
-
-    <!-- ============ STORY SECTION ============ -->
-    <section class="story-section" id="cerita">
-      <div class="section-header">
-        <span class="section-tag">Kisah kita</span>
-        <h2 class="section-title">Catatan Penyesalan</h2>
-      </div>
-      <div class="stories-container" id="stories-container">
-        <!-- Rendered by JS -->
-        <div style="text-align:center;padding:3rem;color:var(--text-dim)">
-          <div style="font-size:2rem;margin-bottom:1rem">🌹</div>
-          Memuat kenangan...
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ GALLERY ============ -->
-    <section class="gallery-section" id="kenangan">
-      <div class="section-header">
-        <span class="section-tag">Foto kenangan</span>
-        <h2 class="section-title">Jejak Yang Tersisa</h2>
-      </div>
-      <div class="gallery-grid" id="gallery-grid">
-        <!-- Rendered by JS -->
-      </div>
-    </section>
-
-    <!-- ============ LETTER SECTION ============ -->
-    <section class="letter-section" id="surat">
-      <div class="section-header">
-        <span class="section-tag">Surat terakhir</span>
-        <h2 class="section-title">Kata-Kata Yang Tak Terucap</h2>
-      </div>
-      <div class="letter-wrapper">
-        <div class="letter-paper">
-          <div class="letter-greeting">Untuk Lina yang aku rindukan,</div>
-          <div class="letter-body">
-            <p>
-              Aku tidak tahu apakah surat ini pernah akan sampai padamu, atau apakah kamu mau membacanya. 
-              Tapi ada hal-hal yang sudah terlalu lama aku pendam, dan aku tidak bisa terus berpura-pura semuanya baik-baik saja.
-            </p>
-            <p>
-              Kita bertemu di Telegram — dua orang asing yang tidak sengaja saling menemukan. Siapa yang menyangka bahwa dari percakapan sederhana itu, kita akhirnya berpindah ke WhatsApp, dan perlahan membangun sesuatu yang terasa seperti rumah?
-            </p>
-            <p>
-              Aku masih ingat malam aku memberanikan diri — dengan sebuah lagu Jepang, karena kata-kataku sendiri terasa tidak cukup indah untukmu. Dan ketika kamu menjawab "iya"... itu adalah malam paling membahagiakan dalam hidupku.
-            </p>
-            <p>
-              28 Juli 2024. Tanggal itu terukir di hatiku.
-            </p>
-            <p>
-              Tapi aku menghancurkan semuanya. Bukan karena aku tidak mencintaimu — aku mencintaimu lebih dari yang berani aku akui. Aku pergi karena egoku yang bodoh, karena ketakutanku, karena aku terlalu bangga untuk mengakui betapa aku membutuhkanmu.
-            </p>
-            <p>
-              28 Januari 2025. Tepat enam bulan kemudian. Seolah semesta pun sedang menertawakan kesalahanku dengan memakai tanggal yang sama.
-            </p>
-            <p>
-              Lina, kamu tidak bersalah atas apa pun. Kamu adalah hal terbaik yang pernah terjadi padaku, dan aku tidak layak mendapatkanmu. Tapi izinkan aku mengatakan ini satu kali saja: aku menyesal. Sepenuh hati, aku menyesal.
-            </p>
-          </div>
-          <div class="letter-rose-decoration">🌹</div>
-          <div class="letter-sign">
-            Dengan segala penyesalan,<br>
-            <em>Seseorang yang seharusnya tidak pernah pergi</em>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ FOOTER ============ -->
-    <footer>
-      <span class="footer-heart">♥</span>
-      <p class="footer-text">
-        "Beberapa cinta terlalu indah untuk disia-siakan,<br>
-        dan terlalu menyakitkan untuk dilupakan."
-      </p>
-      <p class="footer-dates">28 Juli 2024 &mdash; 28 Januari 2025</p>
-    </footer>
-
-  </div>
-  <!-- end #main-content -->
-
-  <!-- ============ LIGHTBOX ============ -->
-  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    <div class="lightbox-content" onclick="event.stopPropagation()">
-      <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-      <img id="lightbox-img" class="lightbox-img" src="" alt="">
+    <div class="scroll-hint">
+      <div class="scroll-mouse"><div class="scroll-mouse-dot"></div></div>
+      <span>Gulir ke bawah</span>
     </div>
+  </section>
+
+  <!-- ============ STORY SECTION ============ -->
+  <section class="story-section" id="cerita">
+    <div class="section-header">
+      <span class="section-tag">Kisah kita</span>
+      <h2 class="section-title">Catatan Penyesalan</h2>
+    </div>
+    <div class="stories-container" id="stories-container">
+      <div style="text-align:center;padding:3rem;color:var(--text-dim)">
+        <div style="font-size:2.5rem;margin-bottom:1rem">🌹</div>
+        Memuat kenangan...
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="gallery-section" id="kenangan">
+    <div class="section-header">
+      <span class="section-tag">Foto kenangan</span>
+      <h2 class="section-title">Jejak Yang Tersisa</h2>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </section>
+
+  <!-- ============ LETTER ============ -->
+  <section class="letter-section" id="surat">
+    <div class="section-header">
+      <span class="section-tag">Surat terakhir</span>
+      <h2 class="section-title">Kata-Kata Yang Tak Terucap</h2>
+    </div>
+    <div class="letter-wrapper">
+      <div class="letter-paper">
+        <div class="letter-greeting">Untuk Lina yang aku rindukan,</div>
+        <div class="letter-body">
+          <p>Aku tidak tahu apakah surat ini pernah akan sampai padamu, atau apakah kamu mau membacanya.
+          Tapi ada hal-hal yang sudah terlalu lama aku pendam, dan aku tidak bisa terus berpura-pura semuanya baik-baik saja.</p>
+
+          <p>Kita bertemu di Telegram — dua orang asing yang tidak sengaja saling menemukan.
+          Dari percakapan sederhana itu, kita akhirnya berpindah ke WhatsApp,
+          dan perlahan membangun sesuatu yang terasa seperti rumah.</p>
+
+          <p>Aku masih ingat malam aku memberanikan diri — dengan sebuah lagu Jepang,
+          karena kata-kataku sendiri terasa tidak cukup indah untukmu.
+          <em>好きだよ。Suki da yo.</em> Dan ketika kamu menjawab "iya"...
+          itu adalah malam paling membahagiakan dalam hidupku.
+          28 Juli 2024. Tanggal itu terukir di hatiku.</p>
+
+          <p>Lina... apakah kamu ingat uang 20 ribu yang aku pinjam itu?
+          Aku harus jujur sekarang — aku sengaja tidak melunasinya.
+          Ketika kamu menagih dan aku berpura-pura tidak peduli,
+          sebenarnya itu adalah cara pengecutku yang paling memalukan agar kamu
+          tidak benar-benar bisa melupakanku. Selama ada hutang itu,
+          ada alasan untukmu mengingatku. Aku tahu itu kejam.
+          Dan aku minta maaf.</p>
+
+          <p>Tapi yang paling menghancurkanku adalah ini — aku pergi bukan karena aku tidak mencintaimu.
+          Aku pergi karena egoku lebih keras dari hati nuraniku.
+          Egoku berbisik bahwa aku tidak butuh siapapun,
+          dan aku cukup bodoh untuk mempercayainya.</p>
+
+          <p>28 Januari 2025. Tepat enam bulan kemudian.
+          Tanggal yang sama. Seolah semesta pun menertawakan betapa dramatisnya kebodohanku.</p>
+
+          <p>Kamu tidak bersalah atas apa pun, Lina.
+          Kamu adalah hal terlembut dan terbaik yang pernah hadir dalam hidupku,
+          dan aku menyia-nyiakannya. Kamu layak mendapatkan seseorang yang lebih baik dariku.
+          Tapi izinkan aku mengatakan ini satu kali saja —</p>
+
+          <p style="text-align:center;font-size:1.3rem;font-style:italic;color:var(--rose-light);text-indent:0;
+            text-shadow:0 0 20px rgba(196,31,90,0.3)">
+            Aku menyesal. Sepenuh hati, tanpa syarat, aku menyesal.
+          </p>
+        </div>
+        <div class="letter-rose">🌹</div>
+        <div class="letter-sign">
+          Dengan segala penyesalan,<br>
+          <em>Seseorang yang seharusnya tidak pernah pergi</em>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <span class="footer-heart">♥</span>
+    <p class="footer-text">
+      "Beberapa cinta terlalu indah untuk disia-siakan,<br>
+      dan terlalu menyakitkan untuk dilupakan."
+    </p>
+    <p class="footer-dates">28 Juli 2024 &mdash; 28 Januari 2025</p>
+  </footer>
+
+</div><!-- end #main-content -->
+
+<!-- ============ LIGHTBOX ============ -->
+<div id="lightbox" class="lightbox">
+  <div class="lightbox-content" onclick="event.stopPropagation()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="">
   </div>
+</div>
 
-  <!-- ============ MUSIC CONTROL ============ -->
-  <button class="music-ctrl" id="music-ctrl" title="Putar Musik">♪</button>
+<!-- ============ REACTION POPUP ============ -->
+<div id="reaction-popup" class="reaction-popup">
+  <div class="reaction-card">
 
-  <script src="js/script.js"></script>
+    <!-- Owner photo — diupdate dari admin -->
+    <div id="reaction-photo-wrap">
+      <!-- JS will inject photo or placeholder -->
+    </div>
+
+    <div class="reaction-title">Hei, Lina...</div>
+    <div class="reaction-subtitle">
+      Apakah kamu suka dengan apa yang sudah aku buat ini?<br>
+      <span style="font-size:0.8rem;color:var(--text-dim)">Tekan jempol di bawah untuk memberitahuku 💕</span>
+    </div>
+
+    <div id="reaction-btns-wrap">
+      <div class="reaction-btns">
+        <button class="reaction-btn like" onclick="sendReaction(true)">
+          <span class="reaction-btn-icon">👍</span>
+          Suka
+        </button>
+        <button class="reaction-btn dislike" onclick="sendReaction(false)">
+          <span class="reaction-btn-icon">👎</span>
+          Tidak Suka
+        </button>
+      </div>
+      <button class="reaction-skip" onclick="closePopup()">Lewati</button>
+    </div>
+
+    <div id="reaction-sent" class="reaction-sent">
+      <div class="reaction-sent-icon">💖</div>
+      <div class="reaction-sent-text"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============ MUSIC CTRL ============ -->
+<button class="music-ctrl" id="music-ctrl" title="Putar Musik">♪</button>
+
+<script src="js/script.js"></script>
+<script>
+// Inject owner photo into popup
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    const data = window.State?.storiesData;
+    const wrap = document.getElementById('reaction-photo-wrap');
+    if (!wrap) return;
+    const photo = data?.ownerPhoto;
+    if (photo) {
+      wrap.innerHTML = `<img src="${photo}" class="reaction-photo" alt="Foto">`;
+    } else {
+      wrap.innerHTML = `<div class="reaction-photo-placeholder">🌹</div>`;
+    }
+  }, 1000);
+});
+</script>
 </body>
 </html>

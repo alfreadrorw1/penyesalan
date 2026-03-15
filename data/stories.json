@@ -2,77 +2,98 @@
   "title": "Untuk Lina",
   "subtitle": "Sebuah penyesalan yang terlambat",
   "backgroundMusic": "",
+  "ownerPhoto": "./img/owner.jpg",
+  "telegramBotToken": "8118603438:AAE4CCUE_VMVSSIWxWu5heAW5JwkS72wSRM",
+  "telegramChatId": "8118603438",
   "stories": [
     {
       "id": 1,
       "chapter": "Awal Segalanya",
-      "text": "Aku masih ingat malam itu... ketika kamu pertama kali menyapaku di Telegram. Pesan sederhana yang tidak pernah kusangka akan mengubah segalanya.",
+      "text": "Aku masih ingat malam itu... ketika kamu pertama kali menyapaku di Telegram. Pesan sederhana yang tidak pernah kusangka akan mengubah segalanya. Dari dua orang asing, menjadi dua jiwa yang saling mengenal.",
       "subtext": "28 Juli 2024 — hari di mana hidupku berubah selamanya.",
-      "audio": "",
-      "image": "",
+      "audio": "./audio/story1.mp3",
+      "image": "./img/story1.jpg",
       "delay": 0
     },
     {
       "id": 2,
-      "chapter": "Percakapan Pertama",
-      "text": "Dari Telegram ke WhatsApp... setiap pesan darimu selalu membuatku tersenyum tanpa alasan yang jelas. Aku menunggu notifikasi darimu seperti menunggu matahari terbit.",
-      "subtext": "Kita berbicara tentang segalanya dan bukan tentang apa-apa — dan itu sempurna.",
-      "audio": "",
-      "image": "",
-      "delay": 500
+      "chapter": "Dari Telegram ke WhatsApp",
+      "text": "Percakapan kita terlalu berharga untuk sekadar pesan biasa. Dari Telegram kita pindah ke WhatsApp... dan di sana aku mulai menyadari bahwa aku tidak ingin satu hari pun berlalu tanpa melihat namamu muncul di layarku.",
+      "subtext": "Notifikasi darimu adalah bagian terbaik dari hariku.",
+      "audio": "./audio/story2.mp3",
+      "image": "./img/story2.jpg",
+      "delay": 400
     },
     {
       "id": 3,
-      "chapter": "Pengakuan Cinta",
-      "text": "Aku memberanikan diri... dengan sebuah lagu Jepang yang mengungkapkan semua yang tidak mampu kukatakan dengan kata-kataku sendiri. Dan kamu menjawabnya dengan 'iya'.",
-      "subtext": "Suki da yo — tiga kata yang memulai segalanya.",
-      "audio": "",
-      "image": "",
-      "delay": 800
-    },
-    {
-      "id": 4,
-      "chapter": "Enam Bulan Bersama",
-      "text": "Enam bulan yang mestinya kurawat seperti bunga... bukan kuhancurkan dengan egoku sendiri. Kamu selalu ada, dan aku justru memilih untuk pergi.",
-      "subtext": "Bagaimana bisa aku begitu bodoh?",
-      "audio": "",
-      "image": "",
+      "chapter": "Suki da yo",
+      "text": "Aku memberanikan diri... dengan sebuah lagu Jepang, karena kata-kataku sendiri terasa tidak cukup indah untukmu. 好きだよ — 'Aku suka kamu.' Dan ketika kamu menjawab 'iya'... itu adalah momen paling membahagiakan dalam seluruh hidupku.",
+      "subtext": "好きだよ、Lina。Suki da yo — tiga kata yang memulai segalanya.",
+      "audio": "./audio/story3.mp3",
+      "image": "./img/story3.jpg",
       "delay": 600
     },
     {
-      "id": 5,
-      "chapter": "Kesalahan Terbesar",
-      "text": "Egoku bicara lebih keras dari hati nuraniku. Aku pergi bukan karena tidak mencintaimu, Lina — aku pergi karena aku pengecut yang takut mengakui betapa aku membutuhkanmu.",
-      "subtext": "Dan kini penyesalan ini menjadi bayangan yang tidak bisa pergi.",
-      "audio": "",
-      "image": "",
-      "delay": 700
-    },
-    {
-      "id": 6,
-      "chapter": "28 Januari 2025",
-      "text": "Tepat enam bulan setelah kita memulai... aku mengakhirinya. Angka yang sama. Tanggal yang sama. Seolah semesta pun menertawakan kebodohanku.",
-      "subtext": "28 Juli → 28 Januari. Sebuah lingkaran yang menyayat.",
-      "audio": "",
-      "image": "",
-      "delay": 900
-    },
-    {
-      "id": 7,
-      "chapter": "Yang Tersisa",
-      "text": "Kini yang tersisa hanyalah layar kosong dan notifikasi yang tidak pernah datang lagi darimu. Aku mencari namamu di kontakku — masih ada. Tapi kamu sudah jauh.",
-      "subtext": "Setiap lagu Jepang yang kudengar membawaku kembali ke malam itu.",
-      "audio": "",
-      "image": "",
+      "id": 4,
+      "chapter": "28 Juli 2024",
+      "text": "Tanggal itu terukir di hatiku seperti ukiran di batu. Kita resmi menjadi sepasang hati yang berjanji untuk saling menjaga. Aku berjanji akan ada untukmu. Dan aku gagal menepatinya.",
+      "subtext": "Hari paling indah yang kemudian menjadi paling menyakitkan.",
+      "audio": "./audio/story4.mp3",
+      "image": "./img/story4.jpg",
       "delay": 500
     },
     {
+      "id": 5,
+      "chapter": "Rahasia Uang 20 Ribu",
+      "text": "Apakah kamu ingat uang 20 ribu yang aku pinjam darimu?\n\nAku... sengaja tidak melunasinya.\n\nKetika kamu menagih dan aku berpura-pura tidak peduli — sebenarnya itu adalah cara pengecutku agar kamu tidak benar-benar bisa melupakanku. Selama kamu masih punya alasan untuk mengingatku, selama itu juga aku masih ada di benakmu. Aku tahu itu kejam. Aku tahu itu manipulatif. Tapi aku takut... takut menjadi orang yang benar-benar tidak ada artinya bagimu.",
+      "subtext": "Hutang 20 ribu yang sebenarnya adalah cara pengecut untuk diingat.",
+      "audio": "./audio/story5.mp3",
+      "image": "./img/story5.jpg",
+      "delay": 800
+    },
+    {
+      "id": 6,
+      "chapter": "Enam Bulan yang Kuhancurkan",
+      "text": "Enam bulan yang mestinya kurawat seperti bunga anggrek — dengan sabar, dengan cinta, dengan kehadiran. Tapi aku justru membiarkannya layu dengan egoisme yang memalukan. Kamu selalu ada. Aku yang memilih untuk pergi.",
+      "subtext": "Bagaimana bisa aku begitu bodoh?",
+      "audio": "./audio/story6.mp3",
+      "image": "./img/story6.jpg",
+      "delay": 600
+    },
+    {
+      "id": 7,
+      "chapter": "Egoku Lebih Besar dari Cintaku",
+      "text": "Aku pergi bukan karena kamu kurang baik. Bukan karena kita tidak cocok. Aku pergi karena egoku berbisik bahwa aku tidak membutuhkan siapapun — dan aku cukup bodoh untuk mempercayainya. Padahal yang sebenarnya terjadi adalah aku takut. Takut terlalu bergantung. Takut kehilangan. Dan dengan meninggalkanmu duluan, aku pikir aku bisa menghindari rasa sakit itu. Ternyata aku salah besar.",
+      "subtext": "Ironisnya, cara untuk tidak kehilangan justru membuatku kehilangan segalanya.",
+      "audio": "./audio/story7.mp3",
+      "image": "./img/story7.jpg",
+      "delay": 700
+    },
+    {
       "id": 8,
+      "chapter": "28 Januari 2025",
+      "text": "Tepat enam bulan setelah kita memulai... aku mengakhirinya di tanggal yang sama. 28. Apakah semesta sedang berbicara sesuatu? Atau semesta hanya sedang menertawakan betapa dramatisnya keputusanku yang paling bodoh?",
+      "subtext": "28 Juli → 28 Januari. Lingkaran penuh yang menyayat.",
+      "audio": "./audio/story8.mp3",
+      "image": "./img/story8.jpg",
+      "delay": 900
+    },
+    {
+      "id": 9,
+      "chapter": "Yang Tersisa",
+      "text": "Kini yang tersisa hanyalah layar kosong dan chat yang tidak pernah kubuka lagi karena aku takut membacanya. Namamu masih ada di kontakku. Foto kita masih ada di galeri HP-ku. Tapi kamu... kamu sudah jauh. Dan itu salahku sepenuhnya.",
+      "subtext": "Setiap lagu Jepang yang terdengar membawaku kembali ke malam itu.",
+      "audio": "./audio/story9.mp3",
+      "image": "./img/story9.jpg",
+      "delay": 500
+    },
+    {
+      "id": 10,
       "chapter": "Maafkan Aku, Lina",
-      "text": "Lina... jika kata-kata ini bisa sampai padamu, aku ingin kamu tahu — kamu bukan yang salah. Egoku yang menghancurkan sesuatu yang paling indah dalam hidupku. Kamu layak mendapatkan seseorang yang lebih baik dariku.",
-      "subtext": "Dan semoga dia menjagamu lebih baik dari yang pernah kulakukan.",
-      "audio": "",
-      "image": "",
+      "text": "Lina... aku tidak tahu apakah kata-kata ini pernah sampai padamu. Tapi aku ingin kamu tahu — kamu tidak bersalah atas apa pun. Kamu adalah hal terlembut dan terbaik yang pernah hadir dalam hidupku. Dan aku menyia-nyiakannya karena kebodohan dan kepengecut anku sendiri.\n\nKamu layak mendapatkan seseorang yang tidak perlu berpura-pura tegar. Seseorang yang dengan bangga menjagamu. Seseorang yang lebih baik dariku.\n\nTapi izinkan aku mengatakan ini satu kali saja — aku menyesal. Sepenuh hati, tanpa syarat, aku menyesal.",
+      "subtext": "Dan semoga dia menjagamu jauh lebih baik dari yang pernah kulakukan.",
+      "audio": "./audio/story10.mp3",
+      "image": "./img/story10.jpg",
       "delay": 1000
     }
   ]
