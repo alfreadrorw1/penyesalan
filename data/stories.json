@@ -1,0 +1,79 @@
+{
+  "title": "Untuk Lina",
+  "subtitle": "Sebuah penyesalan yang terlambat",
+  "backgroundMusic": "",
+  "stories": [
+    {
+      "id": 1,
+      "chapter": "Awal Segalanya",
+      "text": "Aku masih ingat malam itu... ketika kamu pertama kali menyapaku di Telegram. Pesan sederhana yang tidak pernah kusangka akan mengubah segalanya.",
+      "subtext": "28 Juli 2024 — hari di mana hidupku berubah selamanya.",
+      "audio": "",
+      "image": "",
+      "delay": 0
+    },
+    {
+      "id": 2,
+      "chapter": "Percakapan Pertama",
+      "text": "Dari Telegram ke WhatsApp... setiap pesan darimu selalu membuatku tersenyum tanpa alasan yang jelas. Aku menunggu notifikasi darimu seperti menunggu matahari terbit.",
+      "subtext": "Kita berbicara tentang segalanya dan bukan tentang apa-apa — dan itu sempurna.",
+      "audio": "",
+      "image": "",
+      "delay": 500
+    },
+    {
+      "id": 3,
+      "chapter": "Pengakuan Cinta",
+      "text": "Aku memberanikan diri... dengan sebuah lagu Jepang yang mengungkapkan semua yang tidak mampu kukatakan dengan kata-kataku sendiri. Dan kamu menjawabnya dengan 'iya'.",
+      "subtext": "Suki da yo — tiga kata yang memulai segalanya.",
+      "audio": "",
+      "image": "",
+      "delay": 800
+    },
+    {
+      "id": 4,
+      "chapter": "Enam Bulan Bersama",
+      "text": "Enam bulan yang mestinya kurawat seperti bunga... bukan kuhancurkan dengan egoku sendiri. Kamu selalu ada, dan aku justru memilih untuk pergi.",
+      "subtext": "Bagaimana bisa aku begitu bodoh?",
+      "audio": "",
+      "image": "",
+      "delay": 600
+    },
+    {
+      "id": 5,
+      "chapter": "Kesalahan Terbesar",
+      "text": "Egoku bicara lebih keras dari hati nuraniku. Aku pergi bukan karena tidak mencintaimu, Lina — aku pergi karena aku pengecut yang takut mengakui betapa aku membutuhkanmu.",
+      "subtext": "Dan kini penyesalan ini menjadi bayangan yang tidak bisa pergi.",
+      "audio": "",
+      "image": "",
+      "delay": 700
+    },
+    {
+      "id": 6,
+      "chapter": "28 Januari 2025",
+      "text": "Tepat enam bulan setelah kita memulai... aku mengakhirinya. Angka yang sama. Tanggal yang sama. Seolah semesta pun menertawakan kebodohanku.",
+      "subtext": "28 Juli → 28 Januari. Sebuah lingkaran yang menyayat.",
+      "audio": "",
+      "image": "",
+      "delay": 900
+    },
+    {
+      "id": 7,
+      "chapter": "Yang Tersisa",
+      "text": "Kini yang tersisa hanyalah layar kosong dan notifikasi yang tidak pernah datang lagi darimu. Aku mencari namamu di kontakku — masih ada. Tapi kamu sudah jauh.",
+      "subtext": "Setiap lagu Jepang yang kudengar membawaku kembali ke malam itu.",
+      "audio": "",
+      "image": "",
+      "delay": 500
+    },
+    {
+      "id": 8,
+      "chapter": "Maafkan Aku, Lina",
+      "text": "Lina... jika kata-kata ini bisa sampai padamu, aku ingin kamu tahu — kamu bukan yang salah. Egoku yang menghancurkan sesuatu yang paling indah dalam hidupku. Kamu layak mendapatkan seseorang yang lebih baik dariku.",
+      "subtext": "Dan semoga dia menjagamu lebih baik dari yang pernah kulakukan.",
+      "audio": "",
+      "image": "",
+      "delay": 1000
+    }
+  ]
+}
